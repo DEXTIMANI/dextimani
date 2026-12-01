@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JAHBLESS 2026</title>
+
+<!-- Social Media Preview -->
+<meta property="og:title" content="JAHBLESS 2026 - You're Invited!">
+<meta property="og:description" content="Join us as we celebrate the beautiful wedding of Chinonso and Ekele on December 19, 2026.">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/love.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JAHBLESS 2026">
+<meta name="twitter:description" content="You're Invited! Celebrate with Chinonso and Ekele.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/love.png">
+<meta name="theme-color" content="#79000b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #85000d;
+    --dark-red: #4b0007;
+    --deep-red: #300006;
+    --gold: #d6a52c;
+    --light-gold: #ffe7a0;
+    --white: #ffffff;
+    --cream: #fff8ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--deep-red);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* MAIN BACKGROUND */
+
+.page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 10%, #a52b25 0%, transparent 48%),
+        linear-gradient(160deg, #fff1dc 0%, #f2b98d 23%, #95000f 49%, #510009 100%);
+}
+
+/* GOLD DECORATION */
+
+.page::before,
+.page::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 2px solid rgba(255, 215, 120, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.page::before {
+    top: -180px;
+    left: -120px;
+    box-shadow: 0 0 0 15px rgba(255,215,120,0.07),
+                0 0 0 30px rgba(255,215,120,0.04);
+}
+
+.page::after {
+    bottom: -180px;
+    right: -120px;
+    box-shadow: 0 0 0 15px rgba(255,215,120,0.07),
+                0 0 0 30px rgba(255,215,120,0.04);
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 20px 30px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* TOP BRAND */
+
+.brand {
+    color: var(--light-gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    animation: fadeDown 1.2s ease both;
+}
+
+/* HERO TEXT */
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 10vw, 90px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+    text-shadow: 0 5px 15px rgba(0,0,0,0.35);
+    opacity: 0;
+    animation: titleReveal 2s ease forwards;
+}
+
+.hero-title span {
+    color: var(--light-gold);
+    display: block;
+    font-style: italic;
+}
+
+/* GOLD DIVIDER */
+
+.gold-divider {
+    width: 150px;
+    height: 3px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, var(--light-gold), var(--gold), transparent);
+    box-shadow: 0 0 12px rgba(255,215,100,0.7);
+}
+
+/* WEDDING IMAGE */
+
+.poster-wrapper {
+    width: min(100%, 490px);
+    margin: 35px auto;
+    padding: 9px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fff0a8, #b77b13, #fff5bf, #8c5709);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.4),
+                0 0 25px rgba(255,205,90,0.25);
+    opacity: 0;
+    transform: translateY(35px) scale(0.95);
+    animation: imageReveal 1.6s ease forwards;
+    animation-delay: 1.5s;
+}
+
+.poster-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+/* INVITATION TEXT */
+
+.invitation {
+    max-width: 650px;
+    margin: 40px auto;
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards;
+    animation-delay: 2.7s;
+}
+
+.invitation h2 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 46px);
+    margin-bottom: 15px;
+}
+
+.invitation p {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--white);
+    font-weight: 300;
+}
+
+/* EVENT DATE */
+
+.event-date {
+    margin: 35px auto;
+    padding: 18px;
+    max-width: 480px;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    color: var(--light-gold);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(21px, 5vw, 30px);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 1.3s ease forwards;
+    animation-delay: 3.2s;
+}
+
+/* LOCATION SECTION */
+
+.locations {
+    margin: 55px auto;
+    max-width: 650px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: var(--light-gold);
+    margin-bottom: 30px;
+}
+
+.location-card {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 25px 20px;
+    margin: 22px 0;
+    border: 1px solid rgba(255,215,130,0.7);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(50,0,0,0.3));
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+    opacity: 0;
+}
+
+.location-card:hover {
+    transform: translateY(-7px);
+    background: rgba(255,215,130,0.15);
+    border-color: var(--light-gold);
+    box-shadow: 0 10px 30px rgba(255,190,60,0.2);
+}
+
+.location-card .icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.location-card h3 {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--light-gold);
+    margin-bottom: 10px;
+}
+
+.location-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+.location-card small {
+    display: block;
+    margin-top: 12px;
+    color: #ffdf96;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.location-card.visible {
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* ZOOM SECTION */
+
+.zoom-section {
+    margin: 65px auto;
+    padding: 35px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff0bb, #d8a33b, #fff2c5);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    opacity: 0;
+}
+
+.zoom-section.visible {
+    animation: zoomReveal 1.5s ease forwards;
+}
+
+.zoom-section h2 {
+    color: #65000a;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 1px 2px 2px rgba(255,255,255,0.6);
+}
+
+.zoom-section p {
+    color: #510009;
+    margin: 15px 0 25px;
+    font-size: 14px;
+}
+
+.zoom-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #85000d, #430006);
+    color: white;
+    padding: 17px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    border: 2px solid #fff1ae;
+    box-shadow: 0 7px 20px rgba(75,0,0,0.35);
+    transition: 0.3s;
+}
+
+.zoom-button:hover {
+    transform: scale(1.06);
+    background: #390005;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+    margin: 70px auto 55px;
+    opacity: 0;
+}
+
+.countdown-section.visible {
+    animation: fadeUp 1.5s ease forwards;
+}
+
+.countdown-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--light-gold);
+    margin-bottom: 10px;
+}
+
+.countdown-section > p {
+    font-size: 13px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.time-box {
+    padding: 20px 8px;
+    background: linear-gradient(145deg, #fff1c5, #c99529);
+    color: #65000a;
+    border-radius: 12px;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+    border: 1px solid white;
+}
+
+.time-box strong {
+    display: block;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 800;
+    font-family: 'Playfair Display', serif;
+}
+
+.time-box span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* CONTACT */
+
+.contact {
+    margin: 65px auto 30px;
+    opacity: 0;
+}
+
+.contact.visible {
+    animation: fadeUp 1.5s ease forwards;
+}
+
+.contact h3 {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.contact a:hover {
+    color: var(--light-gold);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 50px;
+    padding: 25px 10px;
+    border-top: 1px solid rgba(255,215,120,0.4);
+    color: #ffe5a0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 2;
+}
+
+footer strong {
+    color: white;
+}
+
+/* ANIMATIONS */
+
+@keyframes titleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+        letter-spacing: 15px;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: normal;
+    }
+}
+
+@keyframes imageReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 15px 20px;
+    }
+
+    .brand {
+        font-size: 11px;
+        letter-spacing: 4px;
+    }
+
+    .poster-wrapper {
+        margin: 28px auto;
+    }
+
+    .invitation p {
+        font-size: 13px;
+    }
+
+    .location-card {
+        padding: 22px 12px;
+    }
+
+    .location-card p {
+        font-size: 18px;
+    }
+
+    .countdown {
+        gap: 7px;
+    }
+
+    .time-box {
+        padding: 15px 4px;
+    }
+
+    .time-box span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .countdown-section h2 {
+        font-size: 34px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+<main class="container">
+
+    <div class="brand">✦ JAHBLESS 2026 ✦</div>
+
+    <h1 class="hero-title">
+        You're
+        <span>Invited</span>
+    </h1>
+
+    <div class="gold-divider"></div>
+
+    <!-- WEDDING POSTER -->
+    <div class="poster-wrapper">
+        <img src="love.png"
+             alt="Chinonso and Ekele Wedding Invitation">
+    </div>
+
+    <!-- INVITATION MESSAGE -->
+    <section class="invitation">
+        <h2>A Celebration of Love</h2>
+
+        <p>
+            With hearts filled with joy and gratitude,
+            we warmly invite you to join us as we celebrate
+            the beautiful union of <strong>Chinonso and Ekele</strong>.
+            Your presence will make our special day even more memorable.
+            Come celebrate love, laughter and a beautiful beginning!
+        </p>
+    </section>
+
+    <div class="event-date">
+        19TH DECEMBER 2026
+        <br>
+        <span style="font-size:15px; letter-spacing:4px;">
+            11:00 AM
+        </span>
+    </div>
+
+    <!-- LOCATIONS -->
+    <section class="locations">
+
+        <h2 class="section-title">Where to Celebrate</h2>
+
+        <a class="location-card reveal"
+           href="https://maps.app.goo.gl/JzdnWva8mGdqQJUU8"
+           target="_blank"
+           rel="noopener">
+
+            <div class="icon">📍</div>
+            <h3>FIRST LOCATION</h3>
+            <p>
+                WEDDING TALK
+                <br>
+                Kingdom Hall of Jehovah's Witnesses
+                <br>
+                53 Ogbonnaya Hall
+            </p>
+            <small>✦ TAP TO VIEW LOCATION ON GOOGLE MAPS ✦</small>
+        </a>
+
+        <a class="location-card reveal"
+           href="https://maps.app.goo.gl/YGzcyrjTrS92v31J8"
+           target="_blank"
+           rel="noopener">
+
+            <div class="icon">🥂</div>
+            <h3>SECOND LOCATION</h3>
+            <p>
+                RECEPTION
+                <br>
+                Unubi Hall
+                <br>
+                5a Ngwá Road, Aba
+            </p>
+            <small>✦ TAP TO VIEW LOCATION ON GOOGLE MAPS ✦</small>
+        </a>
+
+    </section>
+
+    <!-- ZOOM INVITATION -->
+    <section class="zoom-section reveal">
+
+        <h2>JOIN IN VIA ZOOM</h2>
+
+        <p>
+            Can't make it physically?
+            Celebrate this special moment with us online!
+        </p>
+
+        <a class="zoom-button"
+           href="https://us06web.zoom.us/j/6066510866?pwd=h75wz7PTn7aZk7yZiobKQlhPoLnsdc.1"
+           target="_blank"
+           rel="noopener">
+            JOIN WEDDING VIA ZOOM ↗
+        </a>
+
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section reveal">
+
+        <h2>Counting Down to Forever</h2>
+
+        <p>THE BIG DAY IS ALMOST HERE!</p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>DAYS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>HOURS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>MINUTES</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>SECONDS</span>
+            </div>
+
+        </div>
+
+        <p id="countdown-message"
+           style="margin-top:25px; color:#ffe7a0;">
+            Every second brings us closer!
+        </p>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact reveal">
+
+        <h3>Need More Information?</h3>
+
+        <a href="tel:+2348168519794">
+            ☎ +234 816 851 9794
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>JAHBLESS 2026</strong>
+        <br>
+        Celebrating Love • Celebrating Togetherness
+        <br><br>
+        ALL RIGHTS RESERVED
+        <br>
+        <strong>DEXTIMANI DIGITAL SERVICES</strong>
+    </footer>
+
+</main>
+</div>
+
+<script>
+
+/* =================================
+   WEDDING COUNTDOWN
+   December 19, 2026 at 11:00 AM
+   Nigeria time (UTC +1)
+================================= */
+
+const weddingDate = new Date("2026-12-19T11:00:00+01:00").getTime();
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const difference = weddingDate - now;
+
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const minutes = document.getElementById("minutes");
+    const seconds = document.getElementById("seconds");
+    const message = document.getElementById("countdown-message");
+
+    if (difference <= 0) {
+
+        days.textContent = "00";
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+
+        message.textContent = "Today is the big day! Let the celebration begin! ❤️";
+
+        return;
+    }
+
+    const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const h = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((difference / (1000 * 60)) % 60);
+    const s = Math.floor((difference / 1000) % 60);
+
+    days.textContent = String(d).padStart(2, "0");
+    hours.textContent = String(h).padStart(2, "0");
+    minutes.textContent = String(m).padStart(2, "0");
+    seconds.textContent = String(s).padStart(2, "0");
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+/* =================================
+   SCROLL REVEAL ANIMATIONS
+================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
